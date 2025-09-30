@@ -1,0 +1,754 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:chart="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:forms="sap.ui.layout.form"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    controllerName="aisplaunpad007.controller.SupplierProfile"
+    height="100%"
+>
+    <ObjectPageLayout
+        showFooter="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="Apollo Tyres" />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:HBox>
+                        <m:Avatar
+                            src="./test-resources/sap/uxap/images/robot.png"
+                            class="sapUiMediumMarginEnd"
+                            displayShape="Square"
+                        />
+                        <m:VBox>
+                            <m:Title text="Private" />
+                            <m:Label text="Apollo Tyres" />
+                        </m:VBox>
+                    </m:HBox>
+                </snappedHeading>
+
+                <expandedContent>
+                    <m:Label text="Apollo Tyres" />
+                </expandedContent>
+
+                <snappedTitleOnMobile>
+                    <m:Title text="Private" />
+                </snappedTitleOnMobile>
+
+                <actions>
+                    <m:Button
+                        icon="sap-icon://full-screen"
+                        type="Transparent"
+                        press="onExpandRequests"
+                    />
+                    <m:Button
+                        icon="sap-icon://decline"
+                        press="onCancelRequests"
+                        type="Transparent"
+                    />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox
+                wrap="Wrap"
+                fitContainer="true"
+            >
+                <m:Avatar
+                    src="./test-resources/sap/uxap/images/robot.png"
+                    class="sapUiMediumMarginEnd"
+                    displayShape="Square"
+                    displaySize="L"
+                />
+
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="Supplier ID:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text text="123456" />
+                    </m:HBox>
+
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="Business Volume:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text text="$2.4M(3-year spend)" />
+                    </m:HBox>
+
+                    <m:HBox>
+                        <m:Label
+                            text="Product Lines:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text text="3+" />
+                    </m:HBox>
+                </m:VBox>
+
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:Title
+                        text="Supplier Category"
+                        class="sapUiTinyMarginBottom"
+                    />
+                    <m:ObjectStatus
+                        text="Strategic"
+                        state="Success"
+                        class="sapMObjectStatusLarge"
+                    />
+                </m:VBox>
+
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:Title
+                        text="Top Products"
+                        class="sapUiTinyMarginBottom"
+                    />
+                    <m:HBox>
+                        <m:ObjectStatus
+                            text="Product A"
+                            inverted="true"
+                            state="None"
+                            class='sapUiTinyMarginEnd'
+                        />
+                        <m:ObjectStatus
+                            text="Product B"
+                            inverted="true"
+                            class='sapUiTinyMarginEnd'
+                            state="None"
+                        />
+                        <m:ObjectStatus
+                            text="Product C"
+                            inverted="true"
+                            state="None"
+                        />
+                    </m:HBox>
+                </m:VBox>
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="General Information"
+            >
+                <subSections>
+                    <ObjectPageSubSection showTitle="false">
+                        <blocks>
+                            <m:VBox>
+                                <m:HBox justifyContent="SpaceBetween">
+                                    <f:Card
+                                        width="500px"
+                                        id="quotationCard"
+                                        header="Industry Steel Corp"
+                                        class="quotationCardStyle sapUiSmallMargin"
+                                    >
+                                        <f:header>
+                                            <card:Header
+                                                title="Supplier Ratings and Performance"
+                                            />
+                                        </f:header>
+                                        <f:content>
+                                            <m:VBox
+                                                class="contentBox sapUiSmallMargin"
+                                            >
+                                                <m:ObjectStatus
+                                                    text="82% - Good"
+                                                    state="Warning"
+                                                />
+
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="OverAll Rating"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="82%"
+                                                        percentValue="82"
+                                                        state="Success"
+                                                        class=" overallScore"
+                                                    />
+                                                </m:HBox>
+                                                <m:Title
+                                                    text="Performance Breakdown"
+                                                />
+
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Delivery"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="85%"
+                                                        percentValue="85"
+                                                        state="Success"
+                                                    />
+                                                </m:HBox>
+
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Quality"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="80%"
+                                                        state="Warning"
+                                                        percentValue="80"
+                                                    />
+                                                </m:HBox>
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Price"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="80%"
+                                                        state="Warning"
+                                                        percentValue="80"
+                                                    />
+                                                </m:HBox>
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Service"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="86%"
+                                                        state="Success"
+                                                        percentValue="86"
+                                                    />
+                                                </m:HBox>
+                                            </m:VBox>
+                                        </f:content>
+                                    </f:Card>
+                                    <f:Card
+                                        width="800px"
+                                        header="Industry Steel Corp"
+                                        class="quotationCardStyle sapUiSmallMargin"
+                                    >
+                                        <f:header>
+                                            <card:Header
+                                                title="Supplier Ratings and Performance"
+                                            />
+                                        </f:header>
+                                        <f:content>
+                                            <m:List
+                                                headerText="Legal and Compliance Status"
+                                                mode="None"
+                                                items="{path: '/LegalComplianceStatus'}"
+                                            >
+                                                <m:CustomListItem>
+                                                    <m:HBox
+                                                        alignItems="Center"
+                                                        justifyContent="SpaceBetween"
+                                                        class='sapUiSmallMarginTopBottom'
+                                                    >
+                                                        <m:HBox
+                                                            alignItems="Center"
+                                                        >
+                                                            <core:Icon
+                                                                size="1rem"
+                                                                src="{Icon}"
+                                                                class="sapUiSmallMarginBegin"
+                                                            />
+                                                            <m:VBox
+                                                                class="sapUiSmallMarginBegin"
+                                                            >
+                                                                <m:Label
+                                                                    text="{Category}"
+                                                                />
+                                                                <m:Text
+                                                                    text="{Description}"
+                                                                />
+                                                            </m:VBox>
+                                                        </m:HBox>
+
+                                                        <m:Text
+                                                            text="{Status}"
+                                                            class='sapUiTinyMarginEnd'
+                                                        />
+                                                    </m:HBox>
+                                                </m:CustomListItem>
+                                            </m:List>
+                                        </f:content>
+                                    </f:Card>
+                                </m:HBox>
+
+                                <m:HBox justifyContent="SpaceBetween">
+                                    <f:Card
+                                        width="500px"
+                                        header="Industry Steel Corp"
+                                        class="quotationCardStyle sapUiSmallMargin"
+                                    >
+                                        <f:header>
+                                            <card:Header
+                                                title="Supplier Ratings and Performance"
+                                            />
+                                        </f:header>
+                                        <f:content>
+                                            <viz:VizFrame
+                                                id="idVizFramae"
+                                                uiConfig="{applicationSet:'fiori'}"
+                                                height='100%'
+                                                width="100%"
+                                                vizType='column'
+                                                renderComplete="handleZoomOut"
+                                                selectData="handleSelectData"
+                                                vizProperties="{title: { visible: false }, categoryAxis:{title:{visible: false}}, valueAxis:{title:{visible: false}},plotArea: { dataLabel: {visible: true}, colorPalette: ['#086f3c', '#ef6638']}}"
+                                            >
+                                                <viz:dataset>
+                                                    <viz.data:FlattenedDataset
+                                                        data="{chart>/Products}"
+                                                    >
+                                                        <viz.data:dimensions>
+                                                            <viz.data:DimensionDefinition
+                                                                name="Product"
+                                                                value="{chart>Product}"
+                                                            />
+                                                        </viz.data:dimensions>
+                                                        <viz.data:measures>
+                                                            <viz.data:MeasureDefinition
+                                                                name="Volume"
+                                                                value="{chart>Volume}"
+                                                            />
+                                                        </viz.data:measures>
+                                                    </viz.data:FlattenedDataset>
+                                                </viz:dataset>
+
+                                                <viz:feeds>
+                                                    <viz.feeds:FeedItem
+                                                        id='valueAxaisFeed'
+                                                        uid="valueAxis"
+                                                        type="Measure"
+                                                        values="Volume"
+                                                    />
+                                                    <viz.feeds:FeedItem
+                                                        uid="categoryAxis"
+                                                        type="Dimension"
+                                                        values="Product"
+                                                    />
+                                                </viz:feeds>
+                                                <viz:dependents>
+                                                    <viz:Popover
+                                                        id="idPopOaver"
+                                                    />
+                                                </viz:dependents>
+                                            </viz:VizFrame>
+                                        </f:content>
+                                    </f:Card>
+                                    <f:Card
+                                        width="800px"
+                                        header="Industry Steel Corp"
+                                        class="quotationCardStyle sapUiSmallMargin"
+                                    >
+                                        <f:header>
+                                            <card:Header
+                                                title="Supplier Ratings and Performance"
+                                            />
+                                        </f:header>
+                                        <f:content>
+                                            <m:List
+                                                headerText="Legal and Compliance Status"
+                                                mode="None"
+                                                items="{path: '/LegalComplianceStatus'}"
+                                            >
+                                                <m:CustomListItem>
+                                                    <m:HBox
+                                                        alignItems="Center"
+                                                        justifyContent="SpaceBetween"
+                                                        class='sapUiSmallMarginTopBottom'
+                                                    >
+                                                        <m:HBox
+                                                            alignItems="Center"
+                                                        >
+                                                            <core:Icon
+                                                                size="1rem"
+                                                                src="{Icon}"
+                                                                class="sapUiSmallMarginBegin"
+                                                            />
+                                                            <m:VBox
+                                                                class="sapUiSmallMarginBegin"
+                                                            >
+                                                                <m:Label
+                                                                    text="{Category}"
+                                                                />
+                                                                <m:Text
+                                                                    text="{Description}"
+                                                                />
+                                                            </m:VBox>
+                                                        </m:HBox>
+
+                                                        <m:Text
+                                                            text="{Status}"
+                                                            class='sapUiTinyMarginEnd'
+                                                        />
+                                                    </m:HBox>
+                                                </m:CustomListItem>
+                                            </m:List>
+                                        </f:content>
+                                    </f:Card>
+                                </m:HBox>
+
+                                <m:HBox justifyContent="SpaceBetween">
+                                    <f:Card
+                                        width="500px"
+                                        header="Industry Steel Corp"
+                                        class="quotationCardStyle sapUiSmallMargin"
+                                    >
+                                        <f:header>
+                                            <card:Header
+                                                title="Supplier Ratings and Performance"
+                                            />
+                                        </f:header>
+                                        <f:content>
+                                            <m:VBox
+                                                class="contentBox sapUiSmallMargin"
+                                            >
+                                                <m:ObjectStatus
+                                                    text="Medium Risk"
+                                                    state="Warning"
+                                                />
+
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="OverAll Risk Score"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="43"
+                                                        percentValue="43"
+                                                        state="Error"
+                                                        class=" overallScore"
+                                                    />
+                                                    <m:Text
+                                                        text="Lower Score Indiactes Lower Risk"
+                                                    />
+                                                </m:HBox>
+                                                <m:Title
+                                                    text="Risk Factor Breakdown"
+                                                />
+
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Legal Risk"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="Low"
+                                                        percentValue="30%"
+                                                        state="Error"
+                                                    />
+                                                    <m:Text
+                                                        text="Litigation,Compliance violations,regulatory issues"
+                                                    />
+                                                </m:HBox>
+
+                                                <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Financial Risk"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="Medium"
+                                                        state="Warning"
+                                                        percentValue="50"
+                                                    />
+                                                    <m:Text
+                                                        text="Payment delays,credits rating,financially stability"
+                                                    />
+                                                </m:HBox>
+                                                <!-- <m:HBox class="progressBox">
+                                                    <m:Text
+                                                        text="Market Risk"
+                                                        class="labelText"
+                                                    />
+                                                    <m:ProgressIndicator
+                                                        displayValue="Low"
+                                                        state="Warning"
+                                                        percentValue="30"
+                                                    />
+                                                    <m:Text
+                                                        text="Market position,competetive pressure,industry trends"
+                                                    />
+                                                    
+                                                </m:HBox> -->
+                                            </m:VBox>
+                                        </f:content>
+                                    </f:Card>
+                                    <f:Card
+                                        width="800px"
+                                        header="Industry Steel Corp"
+                                        class="quotationCardStyle sapUiSmallMargin"
+                                    >
+                                        <f:header>
+                                            <card:Header
+                                                title="Supplier Ratings and Performance"
+                                            />
+                                        </f:header>
+                                        <f:content>
+                                            <m:VBox>
+                                                <m:List
+                                                    mode="None"
+                                                    items="{path: '/Payment'}"
+                                                >
+                                                    <m:CustomListItem>
+                                                        <m:HBox
+                                                            alignItems="Center"
+                                                            justifyContent="SpaceBetween"
+                                                            class='sapUiSmallMarginTopBottom'
+                                                        >
+                                                            <m:HBox
+                                                                alignItems="Center"
+                                                            >
+                                                                <core:Icon
+                                                                    size="1rem"
+                                                                    src="{Icon}"
+                                                                    class="sapUiSmallMarginBegin"
+                                                                />
+                                                                <m:VBox
+                                                                    class="sapUiSmallMarginBegin"
+                                                                >
+                                                                    <m:Label
+                                                                        text="{Category}"
+                                                                    />
+                                                                    <m:Text
+                                                                        text="{Description}"
+                                                                    />
+                                                                </m:VBox>
+                                                            </m:HBox>
+
+                                                            <m:Text
+                                                                text="{Status}"
+                                                                class='sapUiTinyMarginEnd'
+                                                            />
+                                                        </m:HBox>
+                                                    </m:CustomListItem>
+                                                </m:List>
+                                                <m:HBox
+                                                    alignItems="Center"
+                                                    justifyContent="SpaceBetween"
+                                                    class='sapUiSmallMarginTopBottom'
+                                                >
+                                                    <m:HBox alignItems="Center">
+                                                        <core:Icon
+                                                            size="1rem"
+                                                            src="sap-icon://pending"
+                                                            class="sapUiSmallMarginEnd"
+                                                        />
+
+                                                        <m:Text
+                                                            wrapping="true"
+                                                            wrappingType="Hyphenated"
+                                                            text="Ther are two overview invoices $45,000.Follow up required for payment collection"
+                                                        />
+                                                    </m:HBox>
+                                                </m:HBox>
+                                            </m:VBox>
+                                        </f:content>
+                                    </f:Card>
+                                </m:HBox>
+                                <m:VBox>
+                                    <!-- Header Section -->
+                                    <m:Text
+                                        text="Supplier Strengths and Weaknesses Analysis"
+                                        class="headingText"
+                                        textAlign="Center"
+                                        width="100%"
+                                    />
+
+                                    <!-- Strengths Section -->
+                                    <m:HBox
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Start"
+                                        class="strengthBox"
+                                    >
+                                        <!-- Strengths Header -->
+                                        <m:Text
+                                            text="Key Strengths"
+                                            class="subHeadingText"
+                                        />
+
+                                        <!-- Strengths List -->
+                                        <m:List class="strengthList">
+                                            <m:StandardListItem
+                                                icon="sap-icon://accept"
+                                                title="Consistent high-quality products with 98% defect-free rate"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://accept"
+                                                title="Strong technical support and customer service team"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://accept"
+                                                title="ISO 9001:2015 certified manufacturing processes"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://accept"
+                                                title="Competitive pricing with transparent cost structure"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://accept"
+                                                title="Reliable delivery performance with 95% on-time delivery"
+                                            />
+                                        </m:List>
+                                    </m:HBox>
+
+                                    <!-- Weaknesses Section -->
+                                    <m:HBox
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Start"
+                                        class="weaknessBox"
+                                    >
+                                        <!-- Weaknesses Header -->
+                                        <m:Text
+                                            text="Areas for Improvement"
+                                            class="subHeadingText redColor"
+                                        />
+
+                                        <!-- Weaknesses List -->
+                                        <m:List class="weaknessList">
+                                            <m:StandardListItem
+                                                icon="sap-icon://decline"
+                                                title="Limited production capacity during peak seasons"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://decline"
+                                                title="Occasional delays in responding to urgent requests"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://decline"
+                                                title="Dependency on specific raw material suppliers"
+                                            />
+                                            <m:StandardListItem
+                                                icon="sap-icon://decline"
+                                                title="Limited geographical presence for local support"
+                                            />
+                                        </m:List>
+                                    </m:HBox>
+                                </m:VBox>
+                                <!-- Final Business Decision Section -->
+                                <m:VBox class="finalBusinessDecision">
+                                    <m:Text
+                                        text="Final Business Decision"
+                                        class="headerText"
+                                    />
+                                    <m:Text
+                                        text="Recommendation for Apollo Tyres"
+                                        class="subHeaderText"
+                                    />
+                                    <m:Text
+                                        text="Supplier shows acceptable performance but requires monitoring. Consider additional safeguards."
+                                        
+                                        class="descriptionText"
+                                    />
+                                    <m:Button
+                                        text="Proceed with Caution"
+                                        type="Emphasized"
+                                        class="cautionButton"
+                                    />
+                                </m:VBox>
+
+                                <!-- Key Decision Factors Section -->
+                                <m:VBox class="keyDecisionFactors">
+                                    <m:Text
+                                        text="Key Decision Factors"
+                                        class="sectionTitle"
+                                    />
+                                    <m:List>
+                                        <m:StandardListItem
+                                            title="Overall Performance Rating"
+                                            description="82%"
+                                        />
+                                        <m:StandardListItem
+                                            title="Risk Level"
+                                            description="Medium"
+                                        />
+                                        <m:StandardListItem
+                                            title="Compliance Status"
+                                            description="Compliant"
+                                        />
+                                        <m:StandardListItem
+                                            title="Payment History"
+                                            description="Good"
+                                        />
+                                    </m:List>
+                                </m:VBox>
+
+                                <!-- Decision Confidence Section -->
+                                <m:VBox class="decisionConfidence">
+                                    <m:Text
+                                        text="Decision Confidence"
+                                        class="sectionTitle"
+                                    />
+                                    <m:List>
+                                        <m:StandardListItem
+                                            title="Data Completeness"
+                                            description="95%"
+                                        />
+                                        <m:StandardListItem
+                                            title="Last Updated"
+                                            description="2 days ago"
+                                        />
+                                        <m:StandardListItem
+                                            title="External Validation"
+                                            description="Verified"
+                                        />
+                                        <m:StandardListItem
+                                            title="Stakeholder Review"
+                                            description="Pending"
+                                        />
+                                    </m:List>
+                                </m:VBox>
+
+                                <!-- Procurement Team Comments Section -->
+                                <m:VBox class="procurementComments">
+                                    <m:Text
+                                        text="Procurement Team Comments"
+                                        class="sectionTitle"
+                                    />
+                                    <m:TextArea
+                                        placeholder="Add your comments, concerns, or additional considerations..."
+                                        rows="5"
+                                        width="100%"
+                                    />
+                                </m:VBox>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+        <footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer />
+                <m:Button
+                    text="Create"
+                    type="Accept"
+                    press="onAcceptRequests"
+                />
+                <m:Button
+                    type="Emphasized"
+                    text="Cancel"
+                    press="onCancelRequests"
+                />
+            </m:OverflowToolbar>
+        </footer>
+    </ObjectPageLayout>
+</mvc:View>

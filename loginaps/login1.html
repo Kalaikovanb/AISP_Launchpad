@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAM Portal Login</title>
+    <link rel="icon" href="https://agpcgpdevqa.blob.core.windows.net/qam-files/SiteIcons/FABIcon.png">
+    <link href="./sidePanel/login.css" rel="stylesheet">
+    <script src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"></script>
+
+    <script src="./loginresources/script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            user-select: none;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: url('./loginresources/eye-strikethrough-icon.png') no-repeat center center;
+            background-size: contain;
+        }
+
+        .eye-icon.showing {
+            background: url('./loginresources/eye-icon.png') no-repeat center center;
+            background-size: contain;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            /* Adjust position */
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Individual toast styling */
+        .toast {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background-color: #4caf50;
+            /* Green background */
+            color: white;
+            font-size: 14px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            /* Start hidden */
+            transform: translateY(-20px);
+            /* Slight upward animation */
+            animation: fadeIn 0.5s forwards, fadeOut 0.5s forwards 4.5s;
+        }
+
+        /* Toast icon styling */
+        .toast .icon {
+            margin-right: 10px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Close button styling */
+        .toast .close-btn {
+            margin-left: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            background: none;
+            border: none;
+        }
+
+        .toast .close-btn:hover {
+            color: #ccc;
+            /* Hover effect */
+        }
+
+        /* Success toast */
+        .toast.success {
+            background-color: #4caf50;
+        }
+
+        .toast.success .icon::before {
+            content: "✔";
+            /* Success icon */
+            color: white;
+        }
+
+        /* Error toast */
+        .toast.error {
+            background-color: #f44336;
+        }
+
+        .toast.error .icon::before {
+            content: "✖";
+            /* Error icon */
+            color: white;
+        }
+
+        /* Info toast */
+        .toast.info {
+            background-color: #2196f3;
+        }
+
+        .toast.info .icon::before {
+            content: "ℹ";
+            /* Info icon */
+            color: white;
+        }
+
+        /* Warning toast */
+        .toast.warning {
+            background-color: #ff9800;
+        }
+
+        .toast.warning .icon::before {
+            content: "⚠";
+            /* Warning icon */
+            color: white;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Fade-out animation */
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200px 0;
+            }
+
+            100% {
+                background-position: 200px 0;
+            }
+        }
+
+        .shimmer-button {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: white;
+            background: rgb(8, 111, 60) !important;
+            ;
+            /* Button base color */
+            background-image: linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.1) 0%,
+                    rgba(255, 255, 255, 0.3) 50%,
+                    rgba(255, 255, 255, 0.1) 100%);
+            background-size: 200px 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: shimmer 1.5s infinite linear;
+            /* Shimmer animation */
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get("status");
+            if (status === "sessionout") {
+                const message = "Session expired.Please log in again."
+                showToast(message, "error")
+                document.getElementById("login-options").style.display = "none";
+                document.getElementById("session-expired").style.display = "flex";
+
+                // Add click event to "Login Again" button
+                document.getElementById("login-again-button").addEventListener("click", function () {
+                    document.getElementById("session-expired").style.display = "none";
+                    document.getElementById("login-options").style.display = "block";
+                });
+            } else if (status === "logout") {
+                const message = "Logged Out Successfully"
+                showToast(message, "success")
+            }
+        });
+        function showToast(message, type) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = `toast ${type}`;
+            const icon = document.createElement("span");
+            icon.className = "icon";
+            toast.appendChild(icon);
+            toast.appendChild(document.createTextNode(message));
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+            setTimeout(() => {
+                toast.classList.remove("show");
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+            window.history.replaceState({}, document.title, "/login");
+        }
+    </script>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="left-container" style="zoom: 0.9;">
+
+            <div class="slideshow-container">
+
+                <div class="mySlides fade">
+                    <p class="slidetext">Welcome to Quality Assets & Management</p>
+
+                    <p>Quality & Construction Management</p>
+                    <img src="./sidePanel/Sidepan-1.png" width="180px">
+                    <p id="greetingText" style="
+                        font-size: 26px;font-weight: 700;
+                    "></p>
+                </div>
+                <div id="toast-container" class="toast-container"></div>
+
+                <div class="mySlides fade">
+                    <p class="slidetext">Photo Capture</p>
+                    <img src="/sidePanel/Sidepan-2.png" width="100px">
+                    <p class="slidesubtext">"Effortless Image Capture and Storage - Anytime, Anywhere, Any Device."</p>
+                </div>
+
+                <div class="mySlides fade">
+                    <p class="slidetext">GPS & Bar Code</p>
+                    <img src="./sidePanel/Sidepan-3.png" width="150px">
+                    <p class="slidesubtext">"Control at Your Fingertips: Multi-Location Supervision with Real-Time
+                        Data and Easy QR/Barcode Scanning."</p>
+                </div>
+
+                <div class="mySlides fade">
+                    <p class="slidetext">Digital Signature</p>
+                    <img src="./sidePanel/Sidepan-4.png" width="150px">
+                    <p class="slidesubtext">"Fast-Track Approvals and Agreements: Seamless Signatures and Instant Team
+                        Updates."</p>
+                </div>
+
+
+            </div>
+            <br>
+
+            <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+                <div style="position: absolute; bottom: 10px;">
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                </div>
+            </div>
+
+
+
+        </div>
+
+        <div class="right-container" style="zoom: 0.9;">
+            <div class="form-container">
+                <!-- logo image section -->
+                <div class="">
+                    <img src="https://agpcgpdevqa.blob.core.windows.net/qam-files/SiteIcons/ThinkGasLogo.png"
+                        style="width: 75%;">
+                </div>
+                <p class="ptext">Welcome to Quality & Assets Management</p>
+                <p class="subptext">Login to your account</p>
+
+                <!-- form section starts here action="/login" method="POST" -->
+                <div id="login-container" style="
+                width: 57%;
+                margin: auto;
+            ">
+                    <!-- Regular login options -->
+                    <div id="login-options">
+                        <form id="loginForm">
+                            <div class="formdiv">
+                                <label for="fname" style="text-align: left;">User Name</label>
+                                <input type="text" id="username" name="username">
+                                <div style="position: absolute; top: 35px; left: 15px;">
+                                    <img src="./loginresources/user.svg">
+                                </div>
+                            </div>
+                            <div class="formdiv">
+                                <label for="password" style="text-align: left;">Password</label>
+                                <input type="password" id="password" name="password">
+
+                                <div style="position: absolute; top: 35px; left: 15px;">
+                                    <img src="./loginresources/passwordlock.svg">
+                                </div>
+                                <div style="position: absolute; top: 35px; right: 15px;">
+                                    <span class="eye-icon" onclick="togglePassword()"></span>
+                                </div>
+                            </div>
+                            <div id="error" style="color: red;"></div>
+                            <div>
+
+                                <button class="loginbutton" type="submit"> Log In </button>
+                            </div>
+
+                        </form>
+
+
+
+                        <!-- <div class="forgettext" target="_blank">Forgot your password?</div> -->
+                        <div class="forgettext">
+
+                            <a href="./resetPassword" style="color: rgb(8, 111, 60) !important;;">Forgot Password</a>
+                        </div>
+
+                        <div class="bottomborder">
+                            <span class="spantext">OR</span>
+                            <a href="./email-verification.html" target="_blank">
+                                <!--  -->
+                                <form id="loginFormms" action="/mslogin" method="get">
+                                    <button type="submit" class="button">
+                                        <img src="./loginresources/microsoft.svg" alt="saplogo" width="25">
+                                        Sign in with Microsoft
+                                    </button>
+                                </form>
+                                <!--  -->
+                                <!-- <button class="button" id="mslogin" onclick="window.location.href='/mslogin'">
+                            <img src="./loginresources/microsoft.svg" alt="saplogo" width="25">
+                            Sign in with Microsoft
+                        </button> -->
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div id="session-expired" style="display: none;flex-direction: column;">
+                    <p style="text-align: center; color: red;">Your session has expired.</p>
+                    <button id="login-again-button" class="shimmer-button " style="
+                    display: block;
+                    width: 40%;
+                    justify-content: center;
+                    align-items: center;
+                    align-self: center;
+                ">Login Again</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function getIndianGreeting() {
+            // Get current time in India
+            const options = { timeZone: "Asia/Kolkata", hour: "numeric", hour12: false };
+            const hour = new Intl.DateTimeFormat("en-US", options).format(new Date());
+
+            let greeting = "";
+            if (hour >= 5 && hour < 12) {
+                greeting = "Good Morning!";
+            } else if (hour >= 12 && hour < 17) {
+                greeting = "Good Afternoon!";
+            } else if (hour >= 17 && hour < 21) {
+                greeting = "Good Evening!";
+            } else {
+                greeting = "Good Night!";
+            }
+
+            return greeting;
+        }
+
+        // Update text on page load
+        document.getElementById("greetingText").innerText = getIndianGreeting();
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const eyeIcon = document.querySelector('.eye-icon');
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            eyeIcon.classList.toggle('showing');
+        }
+        // const button = document.getElementById('mslogin');
+
+        // // Add an event listener to handle the button click
+        // button.addEventListener('click', () => {
+
+        // });
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('loginForm').addEventListener('submit', async function (event) {
+                sap.ui.core.BusyIndicator.show();
+                event.preventDefault();
+                const form = event.target;
+                const formData = new FormData(form);
+                const data = {
+                    username: formData.get('username').trim(),
+                    password: formData.get('password')
+                };
+
+                try {
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    // sap.ui.core.BusyIndicator.hide();
+                    if (response.ok) {
+                        const result = await response.json();
+                        window.location.href = result.redirect;
+                    } else {
+                        const text = await response.text();
+                        try {
+                            const result = JSON.parse(text);
+                            document.getElementById('error').textContent = result?.message || result.error_description || 'Login failed. Please check your credentials.';
+                            sap.ui.core.BusyIndicator.hide();
+                        } catch (parseError) {
+                            console.error('Error parsing response:', parseError);
+                            sap.ui.core.BusyIndicator.hide();
+                            document.getElementById('error').textContent = 'Please Check the credentials';
+                        }
+                    }
+                } catch (error) {
+                    console.log(error);
+                    sap.ui.core.BusyIndicator.hide();
+                    document.getElementById('error').textContent = 'An error occurred. Please try again.';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

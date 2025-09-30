@@ -1,0 +1,20 @@
+<mvc:View
+    controllerName="aisplaunpad007.controller.SplitApp"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    height="100%"
+>
+    <Page
+    showHeader="false"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+    >
+        <content>
+        <VBox alignItems="Center" justifyContent="Center">
+            <Image src="../Images/unauth.jpg" width="500px" height="500px"></Image>
+            <Text text="You are unauthorized to view this Portal.Please contact your admin" class='sapUiTinyMarginTop'></Text>
+        </VBox>
+        </content>
+    </Page>
+</mvc:View>

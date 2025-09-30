@@ -1,0 +1,251 @@
+/* Enter your custom styles here */
+.customTitle {
+  margin-left: 10rem;
+  margin-inline-start: 10rem;
+  /* Margin at the start */
+  letter-spacing: 1px;
+  /* Spacing between text characters */
+  padding: 5px 0;
+  /* Vertical padding for better spacing */
+}
+
+.subAppItem {
+  margin-left: 2rem !important;
+  /* or padding-left */
+}
+
+.mainTitle {
+  margin-right: 25rem !important;
+}
+
+.noScrollbar {
+  overflow: hidden !important;
+}
+
+.sapMPageEnableScrolling sapUiScrollDelegate {
+  visibility: hidden;
+}
+
+/* chatbot */
+
+.masterBackground {
+  background-color: #f7fbff;
+}
+
+.masterBackground1 {
+  background-color: white;
+}
+
+.chatPage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+.chatContainer {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.chatList {
+  gap: 10px;
+}
+
+.leftMessage {
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.rightMessage {
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.messageIcon {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+}
+
+.messageBox {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px;
+  background-color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+}
+
+.messageText {
+  font-size: 14px;
+  color: #333;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  margin: 0;
+}
+
+.sendContainer {
+  padding: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerContainer {
+  padding: 2px;
+}
+
+.headerBar {
+  align-items: center;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.titleText {
+  font-size: 15px;
+  font-weight: bold;
+  color: #140101;
+}
+
+.headerButton:hover {
+  background-color: #f0f0f0;
+  border-radius: 50%;
+}
+
+.horizontalLine {
+  height: 1px;
+  background-color: #060101;
+  margin-top: 5px;
+  margin-bottom: 3px;
+}
+
+.scrollContainer {
+  overflow-y: auto;
+  padding: 0 10px;
+}
+
+.suppliersList {
+  width: 100%;
+}
+
+.suppliersList .sapMLIB {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  background-color: #fff;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.suppliersList .sapMLIB:hover {
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+/* .sapMPanelWrappingDiv {
+    font-size: 8px !important;
+    margin-top: -6px !important;
+    margin-bottom: -9px !important;
+} */
+
+.idBorder {
+  border: 2px solid rgb(178, 169, 169) !important;
+  width: 27% !important;
+  border-radius: 10px;
+  margin-top: -12px !important;
+}
+
+.smallFont {
+  font-size: 0.65rem;
+}
+
+.boldText {
+  font-weight: bolder;
+  font-size: x-large;
+}
+
+.customButton {
+  border-radius: 10px;
+  margin: 5px;
+  color: #060101;
+}
+
+.floatingInput {
+  border-radius: 10px;
+  background-color: #ffffff;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #d9d9d9;
+  position: fixed;
+  bottom: 1rem;
+  right: ;
+  transform: translateX(-50%);
+  width: 80%;
+  z-index: 1000;
+}
+
+/* Decrease font size for title */
+.smallFontList .sapMStdListItem .sapMStdListItemFirstLine {
+  font-size: 0.875rem; /* Smaller title font */
+}
+
+/* Decrease font size for description */
+.smallFontList .sapMStdListItem .sapMStdListItemSecondLine {
+  font-size: 0.75rem; /* Smaller description font */
+  color: #555; /* Optional: slightly lighter color */
+}
+
+/* Optional: reduce icon size */
+.smallFontList .sapMStdListItem .sapMListTblIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.noBorderSelect .sapMSlt {
+  border: none !important;
+}
+.noBorderSelect .sapMSltHoverable:hover {
+  border: none !important;
+}
+.noBorderSelect .sapMSltPressed {
+  border: none !important;
+}
+
+.smallHeaderPanel .sapMPanelHdr {
+  font-size: 0.75rem !important; /* Further reduced font size */
+  padding: 0 !important; /* Remove padding from header */
+  user-select: none !important; /* Prevent text selection */
+}
+.smallHeaderPanel.sapMPanelCollapsed {
+  margin: 0 !important; /* Remove margins when collapsed */
+}
+.smallHeaderPanel .sapMPanelContent {
+  padding: 0 !important; /* Remove padding from content */
+}
+
+.sapMPanelWrappingDiv {
+  margin-top: -6px;
+  margin-bottom: -10px;
+}
+
+.messageText {
+  color: #000 !important; /* Black text for contrast */
+}
+
+.messageBox {
+  padding: 0.5rem !important;
+  border-radius: 0.5rem !important;
+}
+.rightMessage .messageBox {
+  background-color: #f6f3f3 !important; /* Ensure grey applies to message content */
+}
+.leftMessage .messageBox {
+  background-color: white!important; /* Optional: Different background for left messages */
+}
